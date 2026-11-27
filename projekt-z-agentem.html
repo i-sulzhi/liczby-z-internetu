@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Projekt z agentem</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5d57;--card:#ffffff;--line:#dedbd2;--accent:#1f5f8b;--accent-bg:#e8f1f8;--ok:#2e6b3a;--code:#f2f0ea}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#ecebe6;--muted:#a8a69e;--card:#21211e;--line:#3a3934;--accent:#8cc3ea;--accent-bg:#1f2d38;--ok:#8fd19c;--code:#2a2a26}}
+:root[data-theme="dark"]{--bg:#171715;--fg:#ecebe6;--muted:#a8a69e;--card:#21211e;--line:#3a3934;--accent:#8cc3ea;--accent-bg:#1f2d38;--ok:#8fd19c;--code:#2a2a26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+nav a{font-size:14px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+.goal{margin:0 0 12px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps>li{margin:0 0 12px}
+.ask{position:relative;background:var(--accent-bg);border-radius:8px;padding:10px 12px;margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ask p{margin:0 0 8px}
+button.copy{font:inherit;font-size:13px;border:1px solid var(--accent);color:var(--accent);background:var(--card);border-radius:6px;padding:2px 10px;cursor:pointer}
+button.copy.done{border-color:var(--ok);color:var(--ok)}
+.note{color:var(--muted);font-size:14px;margin:4px 0 0}
+code{background:var(--code);border-radius:4px;padding:0 4px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.box{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:10px 0}
+.blank{display:block;border-bottom:1px solid var(--muted);height:26px;margin:6px 0}
+details summary{cursor:pointer;color:var(--accent)}
+footer{color:var(--muted);font-size:13px;margin-top:24px}
+@media print{
+  :root{--bg:#fff;--card:#fff;--accent-bg:#f1f1f1}
+  body{font-size:12px}
+  nav,button.copy,.theme{display:none}
+  section{break-inside:avoid;border-color:#999}
+  details{display:block}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Projekt z agentem: ChatGPT w Polsce</h1>
+<p class="lead">Ten sam raport, który zrobiliście w Excelu w rozdziale 3, ale tym razem z agentem AI w czacie. Na końcu sprawdzicie, czy każda liczba w raporcie pochodzi z kodu.</p>
+
+<nav aria-label="Bloki">
+<a href="#start">Start</a><a href="#b1">1</a><a href="#b2">2</a><a href="#b3">3</a><a href="#b4">4</a><a href="#b5">5</a><a href="#b6">6</a><a href="#b7">7</a><a href="#koniec">Oddanie</a>
+</nav>
+
+<section id="start">
+<h2>Jak pracujemy</h2>
+<ul>
+<li>Pracujecie w parze w jednym czacie. Adres, login i hasło są na waszej kartce.</li>
+<li>Wysyłajcie jedną prośbę naraz. Poczekajcie, aż agent skończy. Odpowiedź może trwać od kilkunastu sekund do kilku minut.</li>
+<li>Prośby z tej karty kopiujecie przyciskiem <b>Kopiuj</b> i wklejacie do czatu. Możecie je zmienić albo napisać własne.</li>
+<li>Patrzcie, jak agent pisze kod. Kod trafia do pliku w folderze <code>kod/</code> i tam zostaje. Ten sam skrypt można potem uruchomić znowu.</li>
+<li>Agent czasem pyta o zgodę (<i>Approval needed</i>). Zwykle wtedy, gdy chce zmienić plik AGENTS.md. Kliknijcie <b>Run</b>, a potem otwórzcie AGENTS.md w panelu plików i zobaczcie, co dopisał.</li>
+<li>Gdy agent utknie na długo, kliknijcie <b>Stop</b> i napiszcie prośbę jeszcze raz, krócej.</li>
+</ul>
+</section>
+
+<section id="b1">
+<h2>1. Co potrafi agent</h2>
+<p class="meta">20 minut</p>
+<p class="goal">Agent to model językowy z narzędziami, umiejętnościami i połączeniami. Ten zestaw decyduje, co agent może zrobić.</p>
+<ol class="steps">
+<li><div class="ask">Jakie masz narzędzia? Wypisz je krótko, jedno zdanie na każde.</div><button class="copy">Kopiuj</button></li>
+<li><div class="ask">Jakie masz umiejętności (skills)? Do czego przyda się każda w analizie danych?</div><button class="copy">Kopiuj</button></li>
+<li><div class="ask">Czy masz dostęp do internetu? Sprawdź, otwierając stronę pl.wikipedia.org.</div><button class="copy">Kopiuj</button></li>
+</ol>
+<p class="note">Potem prowadzący zada agentowi jedno pytanie na rzutniku. Zapiszcie odpowiedź. Wrócimy do niej w bloku 7.</p>
+</section>
+
+<section id="b2">
+<h2>2. Folder projektu</h2>
+<p class="meta">30 minut</p>
+<p class="goal">Folder, który zrozumie inna osoba albo nowa sesja agenta. Plik AGENTS.md agent czyta na początku każdej sesji.</p>
+<ol class="steps">
+<li><div class="ask">Załóż projekt „ChatGPT w Polsce” w /work, bez podfolderu: foldery dane/surowe, dane/czyste, kod, wyniki, raport. Napisz AGENTS.md z celem projektu: kiedy i skąd Polacy czytali artykuł ChatGPT w polskiej Wikipedii. Raport będzie w HTML. Reguły podam ja, nie dopisuj własnych.</div><button class="copy">Kopiuj</button></li>
+<li>Podajcie agentowi reguły. Pięć jest poniżej. Szóstą dopiszcie sami.
+<div class="ask">Nasze reguły: 1) Każda liczba w raporcie pochodzi z kodu w kod/. Nie wpisuj liczb z głowy. 2) Pliki w dane/surowe/ tylko zapisujesz raz. Nigdy ich nie zmieniasz. 3) Każde pobranie zapisz w dane/ZRODLA.md: adres, data, zakres, liczba wierszy. 4) Zakres: 30.12.2022 – 30.09.2026, artykuł ChatGPT w pl.wikipedia. 5) Piszesz po polsku, krótko. Gdy czegoś nie wiesz, mówisz to. 6) </div><button class="copy">Kopiuj</button>
+<p class="note">Po wklejeniu dopiszcie w czacie swoją regułę numer 6.</p></li>
+<li><div class="ask">Przeczytaj AGENTS.md i powiedz własnymi słowami, czego od ciebie wymagam.</div><button class="copy">Kopiuj</button>
+<p class="note">Jeśli agent zrozumiał coś inaczej, poprawcie regułę.</p></li>
+</ol>
+</section>
+
+<section id="b3">
+<h2>3. Pobranie danych</h2>
+<p class="meta">35 minut, potem przerwa</p>
+<p class="goal">Agent sam pobiera dane. Przy każdym pliku widać, skąd przyszedł.</p>
+<ol class="steps">
+<li><div class="ask">Pobierz dzienne wyświetlenia artykułu ChatGPT z pl.wikipedia (API Wikimedia) osobno dla user, automated i spider, oraz dla user według dostępu (desktop, mobile-web, mobile-app). Trzymaj się AGENTS.md.</div><button class="copy">Kopiuj</button></li>
+<li><div class="ask">Pobierz z Eurostatu tabelę isoc_ai_iaiu dla Polski i UE27, rok 2025.</div><button class="copy">Kopiuj</button></li>
+<li><div class="ask">Pokaż ZRODLA.md i powiedz, ile wierszy ma każdy plik.</div><button class="copy">Kopiuj</button>
+<p class="note">Każda seria z Wikipedii powinna mieć 1 371 dni.</p></li>
+</ol>
+<p class="note">Dwóch źródeł agent nie pobierze sam. Google Trends blokuje zapytania z serwerów, a clickstream Wikipedii to duże paczki. Te pliki czekają w folderze <code>dostarczone/</code>.</p>
+</section>
+
+<section id="b4">
+<h2>4. Umiejętności</h2>
+<p class="meta">25 minut</p>
+<p class="goal">Umiejętność (skill) to opisany sposób pracy. Agent czyta ją, gdy zadanie pasuje do opisu.</p>
+<ol class="steps">
+<li><div class="ask">Pokaż mi plik SKILL.md umiejętności number-audit. Co jest w nagłówku (name, description), a co w treści? Kiedy z niej korzystasz?</div><button class="copy">Kopiuj</button></li>
+<li><div class="ask">Napisz nową umiejętność eda-raport: jak robimy eksplorację danych w tym projekcie. Każdy wynik liczy skrypt w kod/, liczby zapisuje do wyniki/liczby.json, wykresy PNG do wyniki/. W tekście nie ma liczby, której nie ma w liczby.json. Zapisz ją jako umiejętność, skopiuj do umiejetnosci/eda-raport/SKILL.md i pokaż mi jej treść.</div><button class="copy">Kopiuj</button></li>
+<li>Przeczytajcie umiejętność. Poproście agenta o jedną poprawkę, na przykład:
+<div class="ask">Popraw w umiejętności eda-raport jedną rzecz: każdy wykres ma tytuł, podpisane osie po polsku i źródło danych pod wykresem. Popraw też kopię w umiejetnosci/.</div><button class="copy">Kopiuj</button></li>
+<li>Kliknijcie <b>New session</b> po lewej stronie. W nowej sesji zapytajcie:
+<div class="ask">Czy masz umiejętność do eksploracji danych w tym projekcie?</div><button class="copy">Kopiuj</button>
+<p class="note">Nowa sesja nie pamięta rozmowy, ale znajduje umiejętność i czyta AGENTS.md.</p></li>
+</ol>
+</section>
+
+<section id="b5">
+<h2>5. Eksploracja danych</h2>
+<p class="meta">25 minut</p>
+<p class="goal">Agent liczy wyniki skryptem. Porównujecie je z waszymi wynikami z Excela.</p>
+<ol class="steps">
+<li><div class="ask">Użyj umiejętności eda-raport. Policz: wyświetlenia według miesięcy, udział botów, udział telefonów w 2023 i 2025, średnią na dzień tygodnia, spadek od kwietnia 2026.</div><button class="copy">Kopiuj</button></li>
+<li>Otwórzcie <code>wyniki/liczby.json</code> w panelu plików. Porównajcie liczby z waszym Excelem z rozdziału 3. Jeśli coś się różni, zapytajcie agenta, skąd ta różnica.
+<details><summary>Nie macie swoich wyników? Liczby z rozdziału 3</summary>
+<table>
+<tr><th>Co</th><th>Rozdział 3</th></tr>
+<tr><td>dni w każdej serii</td><td>1 371</td></tr>
+<tr><td>wyświetlenia ludzi, marzec 2025</td><td>85 465</td></tr>
+<tr><td>miesiąc z największą liczbą wyświetleń</td><td>kwiecień 2025 (104 828)</td></tr>
+<tr><td>wyświetlenia ludzi, marzec 2026</td><td>41 790</td></tr>
+<tr><td>udział telefonów 2023 / 2025</td><td>40,2% / 66,3%</td></tr>
+<tr><td>wyświetlenia ludzi, wszystkie dni</td><td>2 043 210</td></tr>
+<tr><td>udział botów</td><td>5,1%</td></tr>
+<tr><td>średnia w poniedziałek / sobotę</td><td>1 605 / 1 203</td></tr>
+</table>
+<p class="note">Trzy ostatnie wiersze mogą się trochę różnić od świeżych danych. Wikimedia poprawiła później część dni od 20 czerwca 2026. Zapytajcie agenta, które dni się zmieniły.</p>
+</details></li>
+<li><div class="ask">Zrób tetradkę kod/eda.ipynb do otwarcia w Google Colab. Pierwsza komórka sama pobiera dane z API Wikimedia. Przed każdą komórką kod krótki opis po polsku. Uruchom całą tetradkę i pokaż mi wyniki.</div><button class="copy">Kopiuj</button>
+<p class="note">Tetradka łączy tekst, kod i wyniki w jednym pliku, jak raport w R Markdown. Pobierzcie plik z panelu plików (prawy przycisk, Download), otwórzcie na colab.research.google.com i wybierzcie Uruchom wszystko.</p></li>
+</ol>
+</section>
+
+<section id="b6">
+<h2>6. Raport</h2>
+<p class="meta">25 minut</p>
+<p class="goal">Tekst raportu to szablon. Liczby wstawia skrypt, tak jak w R Markdown.</p>
+<ol class="steps">
+<li><div class="ask">Napisz kod/raport.py, który bierze liczby z wyniki/liczby.json i wykresy z wyniki/ i składa raport/raport.html z wykresami. W tekście raportu nie wpisuj żadnej liczby ręcznie.</div><button class="copy">Kopiuj</button></li>
+<li><div class="ask">Uruchom raport.py jeszcze raz i pokaż, czy raport wyszedł taki sam.</div><button class="copy">Kopiuj</button>
+<p class="note">Te same dane, ten sam raport. To znaczy, że raport da się odtworzyć.</p></li>
+<li><div class="ask">Pokaż mi raport tutaj obok czatu.</div><button class="copy">Kopiuj</button></li>
+</ol>
+</section>
+
+<section id="b7">
+<h2>7. Sprawdzenie</h2>
+<p class="meta">15 minut</p>
+<p class="goal">Recenzja raportu w nowej sesji. Agent, który pisał raport, łatwo broni własnego tekstu.</p>
+<ol class="steps">
+<li>Kliknijcie <b>New session</b>, potem:
+<div class="ask">Sprawdź raport/raport.html jak recenzent. Nie poprawiaj niczego. Dla każdej liczby w tekście: czy jest w wyniki/liczby.json i czy po ponownym uruchomieniu skryptu z kod/ wychodzi to samo. Potem sprawdź zdania: czy każde twierdzenie ma pokrycie w danych i źródłach. Zapisz raport/SPRAWDZENIE.md z dwiema listami: błędy w liczbach i błędy w tekście. W każdej liście najwyżej 5 najważniejszych, każdy w dwóch zdaniach.</div><button class="copy">Kopiuj</button></li>
+<li>Przeczytajcie SPRAWDZENIE.md. Które błędy wyłapałby kod, a które musi zauważyć człowiek?</li>
+</ol>
+<div class="box">Kod usuwa wymyślone liczby. Czytanie liczb to dalej praca analityka.</div>
+</section>
+
+<section id="koniec">
+<h2>Oddanie pracy</h2>
+<ol class="steps">
+<li><div class="ask">Uruchom w terminalu polecenie pobierz</div><button class="copy">Kopiuj</button>
+<p class="note">Polecenie pakuje cały folder do jednego pliku zip w <code>do-pobrania/</code>.</p></li>
+<li>W panelu plików odświeżcie listę. Kliknijcie plik zip prawym przyciskiem i wybierzcie Download.</li>
+<li>Oddajcie zip tutaj: <b id="gdzie">prowadzący poda na zajęciach</b>.</li>
+</ol>
+<p class="note">W zipie powinny być: AGENTS.md, dane/ZRODLA.md, kod/ ze skryptami i tetradką, wyniki/liczby.json z wykresami, raport/raport.html, raport/SPRAWDZENIE.md i wasza umiejętność eda-raport.</p>
+</section>
+
+<footer>Warsztat analityki internetowej, AGH. Agent: Hermes z modelem DeepSeek, w przeglądarce.</footer>
+</main>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var ask = b.previousElementSibling;
+    while (ask && !ask.classList.contains('ask')) ask = ask.previousElementSibling;
+    var text = ask ? ask.innerText.trim() : '';
+    function ok() { b.textContent = 'Skopiowane'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Kopiuj'; b.classList.remove('done'); }, 1800); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
